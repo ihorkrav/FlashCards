@@ -2,24 +2,19 @@
 @model DeckData;
 @{
 }
-<form asp-action="Add" method="post" enctype="multipart/form-data" class="row g-3">
-@*<form>*@
-<h1><input asp-for="Deck.Title" type="text" value="@Model.Deck.Title"/></h1>
-<div>
-       @* <form asp-action="Update" asp-controller="EditDeckController" method="post"> *@
+<form>
+<h1><input id="title_input" type="text" value="@Model.Deck.Title"/></h1>
 
+<button id="title_save" >Save</button>  
+<div>
         <p>Front:</p>
         <input placeholder="Front data" type="text" id="FrontData" name="FrontData" value="">
         <p>Back</p>
         <input placeholder="Back data" type="text" id="BackData" name="BackData" value="">
-        <input placeholder="Deck id" type="text" id="DeckID" name="DeckID" value="">
 
-        <button type="submit">Add</button>
-        @*</form>*@
-       
-    </div>
-</form>
-<form asp-action="Add" method="post" enctype="multipart/form-data" class="row g-3">
+        <button id="add_card_btn">Add</button>     
+</div>
+
 
 <table class="table">
     <thead>
@@ -31,23 +26,80 @@
     </thead>
     <tbody>
         @{int i =1;}
+      
         @foreach (var item in Model.Cards)
         {
                 <tr>
                     <th scope="row">@i</th>
                     <td>
-                        <input placeholder="Front data" type="text" id="FrontData" name="FrontData" value="@item.FrontData">
-                    </td>
-                    <td><input placeholder="Front data" type="text" id="FrontData" name="FrontData" value="@item.BackData"></td>
+
+                           
+                            <input type="hidden" id="CardID" name="@i id" value="@item.Id">
+                            <input type="text" id="EditFrontData" name="@i front" value="@item.FrontData">
+                        </td>
+                        <td>
+                            <input  type="text" id="EditBackData" name="@i back" value="@item.BackData">
+                        </td>
                 <td>
-                    <a asp-action="Add" type="submit">Save</a>
-                    <button>Delete</button></td>
+                    <button id="Save_changes" value="@i">Save</button>
+            
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Delete</a>
+                
+                    </td>
             </tr>
                 
            i++;
                 
             }
+            
     </tbody>
 </table>
-        <a asp-action="SaveChanges" class="btn btn-success">Save</a>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+        <script>
+            document.getElementById("title_save").addEventListener("click", title_save_Click, false);
+            function title_save_Click() {
+                var new_title = document.getElementById("title_input").value;
+                var id = @Model.Deck.Id;
+                $.ajax({
+                    type: 'POST', 
+                    url: '@Url.Action("SaveTitle","EditDeck")',
+                    data: { 'id': id, 'title': new_title },
+                    dataType: 'json',
+                });
+            };
+
+        document.querySelectorAll("#Save_changes").forEach(btn => {
+         
+            btn.addEventListener('click', function() {Save_click(btn.value)}, false);
+        });
+            function Save_click(number) {
+
+                var deck_id = @Model.Deck.Id;
+                var card_id = document.getElementsByName(`${number} id`)[0];
+                var front = document.getElementsByName(`${number} front`)[0];
+                var back = document.getElementsByName(`${number} back`)[0];
+              
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("Save","EditDeck")',
+                    data: { 'Deck_id': deck_id, 'Card_id': card_id.value, 'front': front.value, 'back': back.value },
+                    dataType: 'json',
+                });
+            };
+           
+
+            document.getElementById("add_card_btn").addEventListener("click", add_card_click, false);
+            function add_card_click() {
+                var deck_id = @Model.Deck.Id;
+                var front = document.getElementById("FrontData").value;
+                var back = document.getElementById("BackData").value;
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("Add","EditDeck")',
+                    data: { 'FrontData': front, 'BackData': back, 'DeckID': deck_id },
+                    dataType: 'json',
+                });
+            };
+        </script>
 </form>

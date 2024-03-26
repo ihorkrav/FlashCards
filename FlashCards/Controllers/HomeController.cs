@@ -1,5 +1,4 @@
 ﻿using DataAccess.Data;
-using DataAccess.Data.Entities;
 using FlashCards.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
@@ -8,9 +7,8 @@ namespace FlashCards.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
         private readonly DeckDbContext dbc;
-        //List<Decks> Decks = new List<Decks>;
+       
         public HomeController( DeckDbContext dbc)
         {
             this.dbc = dbc;
@@ -22,6 +20,26 @@ namespace FlashCards.Controllers
             return View(decks);
         }
 
+        public IActionResult Learn(int id)
+        {
+           return RedirectToAction("Index", "Learn", new { Id = id });
+        }
+        public IActionResult Edit(int id)
+        {
+           return RedirectToAction("Index", "EditDeck", new { Id = id });
+        }
+
+        public IActionResult View(int id)
+        {
+            return RedirectToAction("Index", "Show_Deck", new { Id = id });
+        }
+
+        public IActionResult Create()
+        {
+            int id = dbc.Decks.Last().Id+1;
+            return RedirectToAction("Index", "EditDeck", new { Id = id });
+
+        }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()

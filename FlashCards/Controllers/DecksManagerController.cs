@@ -31,16 +31,11 @@ namespace FlashCards.Controllers
             }
             return RedirectToAction("Index");
         }
-        public IActionResult Update(DeckDbContext ctx_)
-        {
-            ctx = ctx_;
-            ctx.SaveChanges();
-            return RedirectToAction("Index");
-        }
+      
         public IActionResult Edit(int id)
         {
             
-            return RedirectToAction("Index", "EditDeck", new { Id = id, CTX = ctx});
+            return RedirectToAction("Index", "EditDeck", new { Id = id});
         }
     }
 }

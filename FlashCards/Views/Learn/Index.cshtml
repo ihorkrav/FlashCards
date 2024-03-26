@@ -1,0 +1,28 @@
+﻿@using DataAccess.Data.Entities;
+@model DeckData;
+@{
+    var random = new Random();
+    int card = random.Next(0, Model.Cards.Count()-1);
+}
+<form runat="server">
+
+<div class="text-center">
+        <h1 class="display-4" >@Model.Cards[card].FrontData</h1>
+        <hr />
+        <div id="ansver" name="ansver" style="display:none" runat="server">
+            <h2 class="display-4"> @Model.Cards[card].BackData</h2>
+        </div>
+        <button type="button" id="button" runat="server" onclick="btn_Click" class="btn btn-success">Check</button>
+        <a asp-action="Next" asp-route-id="@Model.Deck.Id" class="btn btn-secondary">Next</a>
+        <a asp-action="Back" class="btn btn-danger">Back</a>
+   
+</div>
+
+<script>
+        document.getElementById("button").addEventListener("click", btn_Click, false);
+        function btn_Click(){
+            document.getElementById("ansver").style = "display:block";
+        }
+        
+</script>
+</form>

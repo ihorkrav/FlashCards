@@ -1,5 +1,31 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model DataAccess.Data.Entities.Deck;
 @{
 }
+<form id="CreateDeckForm" method="post">
+    
+    <h1><input id="title_input" type="text" placeholder="New deck title" /></h1>
+    <span class="form-text text-danger" asp-validation-for="Title"></span>
+
+    <button id="create_deck" class="btn btn-success">Create deck</button>
+    
+</form>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    
+
+    <script>
+        document.getElementById("create_deck").addEventListener("click", Deck_Create_Click, false);
+        function Deck_Create_Click() {
+                var new_title = document.getElementById("title_input").value;
+          
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("CreateDeck","Create")',
+                    data: { 'title' : new_title},
+                    dataType: 'json',
+                });
+        };
+            
+      
+        
+       
+    </script>

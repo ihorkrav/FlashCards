@@ -1,0 +1,46 @@
+﻿@using DataAccess.Data.Entities;
+@model DeckData;
+@{
+}
+<form>
+    
+    <h1 >@Model.Deck.Title</h1>
+
+   
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Front</th>
+                <th scope="col">Back</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int i = 1;
+            }
+
+            @foreach (var item in Model.Cards)
+            {
+                <tr>
+                    <th scope="row">@i</th>
+                    <td>
+
+
+                        <h2>@item.FrontData</h2>
+                    </td>
+                    <td>
+                        <h2>@item.BackData</h2>
+                    </td>
+                 
+                </tr>
+
+                i++;
+
+            }
+
+        </tbody>
+    </table>
+ 
+</form>

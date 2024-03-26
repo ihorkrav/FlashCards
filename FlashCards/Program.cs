@@ -1,6 +1,7 @@
 using DataAccess.Data;
 using Microsoft.EntityFrameworkCore;
-
+using FluentValidation;
+using FluentValidation.AspNetCore;
 namespace FlashCards
 {
     public class Program
@@ -12,6 +13,12 @@ namespace FlashCards
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             builder.Services.AddDbContext<DeckDbContext>(opt=>opt.UseSqlServer(con));
+
+            // add validators
+            builder.Services.AddFluentValidationAutoValidation();
+            builder.Services.AddValidatorsFromAssemblies(AppDomain.CurrentDomain.GetAssemblies());
+
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
