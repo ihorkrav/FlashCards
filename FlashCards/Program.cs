@@ -16,7 +16,7 @@ namespace FlashCards
 
             // add validators
             builder.Services.AddFluentValidationAutoValidation();
-            builder.Services.AddValidatorsFromAssemblies(AppDomain.CurrentDomain.GetAssemblies());
+
 
 
             var app = builder.Build();
